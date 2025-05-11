@@ -1,6 +1,18 @@
 import { createContext, useContext, useState } from 'react';
 
-const AppContext = createContext();
+// Create context with default values
+const AppContext = createContext({
+  currentPage: 'home',
+  setCurrentPage: () => {},
+  currentUser: {
+    username: 'h4ck3r_01',
+    team: 'Binary Bandits',
+    score: 1850,
+    rank: 14,
+    solved: 15
+  },
+  setCurrentUser: () => {}
+});
 
 export function useApp() {
   return useContext(AppContext);

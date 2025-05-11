@@ -34,15 +34,11 @@ function Home() {
             Test your hacking skills in the ultimate security competition
           </p>
           <div className="mt-8 flex justify-center space-x-4">
-            <Link href="/challenges">
-              <a className="bg-terminal text-dark-300 hover:bg-opacity-80 transition font-medium font-mono py-3 px-6 rounded-md">
-                Start Hacking
-              </a>
+            <Link href="/challenges" className="bg-terminal text-dark-300 hover:bg-opacity-80 transition font-medium font-mono py-3 px-6 rounded-md">
+              Start Hacking
             </Link>
-            <Link href="/leaderboard">
-              <a className="border border-cyberblue text-cyberblue hover:bg-cyberblue hover:bg-opacity-20 transition font-medium font-mono py-3 px-6 rounded-md">
-                View Leaderboard
-              </a>
+            <Link href="/leaderboard" className="border border-cyberblue text-cyberblue hover:bg-cyberblue hover:bg-opacity-20 transition font-medium font-mono py-3 px-6 rounded-md">
+              View Leaderboard
             </Link>
           </div>
         </div>
@@ -98,10 +94,8 @@ function Home() {
         <div className="mt-16">
           <div className="flex justify-between items-center mb-6">
             <h2 className="text-2xl font-bold font-mono">Latest Announcements</h2>
-            <Link href="/announcements">
-              <a className="text-cyberblue hover:underline font-mono">
-                View All <i className="fas fa-arrow-right ml-1"></i>
-              </a>
+            <Link href="/announcements" className="text-cyberblue hover:underline font-mono">
+              View All <i className="fas fa-arrow-right ml-1"></i>
             </Link>
           </div>
           <Terminal 
