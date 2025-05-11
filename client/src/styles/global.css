@@ -56,6 +56,10 @@ html, body {
   z-index: 10;
 }
 
+.page-container.with-navbar {
+  padding-top: 70px; /* Space for top navbar */
+}
+
 /* Container */
 .container {
   width: 100%;

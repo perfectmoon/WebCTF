@@ -1,5 +1,6 @@
 import { Routes, Route } from 'react-router-dom';
 import { useState, useEffect } from 'react';
+import Navbar from './components/Navbar';
 import BottomNavigation from './components/BottomNavigation';
 import MatrixBackground from './components/MatrixBackground';
 
@@ -35,8 +36,9 @@ const App = () => {
   return (
     <>
       <MatrixBackground />
+      <Navbar />
       
-      <div className="page-container">
+      <div className="page-container with-navbar">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/announcements" element={<Announcements />} />
