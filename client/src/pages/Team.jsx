@@ -1,120 +1,83 @@
 import Terminal from '../components/Terminal';
-import { teamInfo, teamMembers, teamActivity } from '../data/mockData';
+import { teamInfo } from '../data/mockData';
 
-function Team() {
-  const formatTeamActivity = () => {
-    const outputs = ["Displaying last 10 activities for team Binary Bandits:"];
-    
-    teamActivity.forEach(activity => {
-      outputs.push({
-        timestamp: `[${activity.timestamp}]`,
-        user: activity.user,
-        userClass: activity.userColor,
-        action: `${activity.action} "${activity.challenge}"`,
-        category: `(${activity.category}${activity.points ? `, ${activity.points} pts` : ''})`,
-        status: activity.status,
-        details: activity.details
-      });
-    });
-    
-    return outputs;
+const Team = () => {
+  const calculatePercentage = (solved, total) => {
+    return (solved / total) * 100;
   };
-
+  
   return (
-    <section className="py-12 px-6">
-      <div className="max-w-6xl mx-auto">
-        <h1 className="text-3xl font-bold font-mono mb-8">
-          <i className="fas fa-users text-terminal mr-2"></i>
-          Team: <span className="text-cyberblue">{teamInfo.name}</span>
-        </h1>
-        
-        {/* Team Stats Card */}
-        <div className="bg-dark-200 border border-dark-100 rounded-lg shadow-lg p-6 mb-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div>
-              <h2 className="text-xl font-bold font-mono text-terminal mb-4">Team Information</h2>
-              <div className="space-y-4">
-                <div>
-                  <p className="text-light text-opacity-70 text-sm">Team Name</p>
-                  <p className="font-medium">{teamInfo.name}</p>
-                </div>
-                <div>
-                  <p className="text-light text-opacity-70 text-sm">Rank</p>
-                  <p className="font-medium">
-                    #{teamInfo.rank} <span className="text-terminal">(+{teamInfo.previousRank - teamInfo.rank} from yesterday)</span>
-                  </p>
-                </div>
-                <div>
-                  <p className="text-light text-opacity-70 text-sm">Score</p>
-                  <p className="font-medium">{teamInfo.score} points</p>
-                </div>
-                <div>
-                  <p className="text-light text-opacity-70 text-sm">Challenges Solved</p>
-                  <p className="font-medium">{teamInfo.solved}</p>
-                </div>
-              </div>
-            </div>
-            
-            <div>
-              <h2 className="text-xl font-bold font-mono text-terminal mb-4">Category Breakdown</h2>
-              <div className="space-y-4">
-                {teamInfo.categories.map((category, index) => (
-                  <div key={index}>
-                    <div className="flex justify-between mb-1">
-                      <span className="text-sm">{category.name} ({category.solved}/{category.total})</span>
-                      <span className="text-sm">{category.percentage}%</span>
-                    </div>
-                    <div className="w-full bg-dark-100 rounded-full h-2">
-                      <div className={`${category.color} h-2 rounded-full`} style={{ width: `${category.percentage}%` }}></div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
+    <div className="container">
+      <h1 className="terminal-text text-2xl mb-6">Team</h1>
+      
+      <div className="card mb-8">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
+          <div>
+            <h2 className="text-2xl mb-2">{teamInfo.name}</h2>
+            <p className="text-muted">Rank: #{teamInfo.rank}</p>
+          </div>
+          <div className="text-right mt-4 md:mt-0">
+            <div className="terminal-text text-3xl mb-1">{teamInfo.score}</div>
+            <div className="text-muted">Total Score</div>
           </div>
         </div>
         
-        {/* Team Members */}
-        <h2 className="text-2xl font-bold font-mono mb-6">Team Members</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {teamMembers.map((member) => (
-            <div key={member.id} className="bg-dark-200 border border-dark-100 hover:border-terminal rounded-lg p-6 transition-all">
-              <div className="flex space-x-4">
-                <div className={`w-16 h-16 ${member.color} rounded-full flex items-center justify-center text-xl font-bold text-dark-300`}>
-                  {member.displayName}
-                </div>
-                <div>
-                  <h3 className="text-lg font-bold">{member.username}</h3>
-                  <p className={member.username === 'h4ck3r_01' ? 'text-terminal' : member.color.replace('bg-', 'text-')}>
-                    {member.role}
-                  </p>
-                  <p className="text-sm text-light text-opacity-70 mt-2">{member.specialty}</p>
-                </div>
+        <h3 className="terminal-text text-lg mb-3">Challenge Progress</h3>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+          {Object.entries(teamInfo.stats).map(([category, data]) => (
+            <div key={category} className="bg-secondary-bg p-4 rounded-md">
+              <div className="flex justify-between mb-2">
+                <span className="capitalize">{category}</span>
+                <span className="terminal-text">
+                  {data.solved}/{data.total}
+                </span>
               </div>
-              <div className="mt-4 pt-4 border-t border-dark-100">
-                <p className="text-sm mb-2">Contributions:</p>
-                <div className="flex space-x-2">
-                  {member.contributions.map((contribution, index) => (
-                    <span key={index} className={`inline-block ${contribution.class} text-xs px-2 py-1 rounded font-mono`}>
-                      {contribution.count} {contribution.category}
-                    </span>
-                  ))}
-                </div>
+              <div className="w-full bg-tertiary-bg h-2 rounded-full overflow-hidden">
+                <div 
+                  className="h-full bg-terminal-green" 
+                  style={{ width: `${calculatePercentage(data.solved, data.total)}%` }}
+                ></div>
               </div>
             </div>
           ))}
         </div>
-        
-        {/* Recent Activity */}
-        <h2 className="text-2xl font-bold font-mono mt-12 mb-6">Recent Activity</h2>
-        <Terminal 
-          title="team_activity.log"
-          initialCommand="cat team_activity.log | tail -10"
-          outputLines={formatTeamActivity()}
-        />
       </div>
-    </section>
+      
+      <h2 className="terminal-text text-xl mb-4">Team Members</h2>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        {teamInfo.members.map(member => (
+          <div key={member.id} className="card">
+            <div className="flex flex-col items-center text-center">
+              <div className="text-4xl mb-3">{member.avatar}</div>
+              <h3 className="text-lg mb-1">{member.username}</h3>
+              <p className="text-sm text-muted mb-3">{member.role}</p>
+              <div className="terminal-text text-2xl mb-2">{member.score}</div>
+              <div className="text-sm text-muted">Points</div>
+            </div>
+          </div>
+        ))}
+      </div>
+      
+      <h2 className="terminal-text text-xl mb-4">Team Activity</h2>
+      <Terminal
+        title="team_activity.log"
+        lines={[
+          "$ tail -10 /var/log/team_activity.log",
+          "Loading activity log...",
+          "----------------------------",
+          "[2023-05-11 12:45] CaptainCyber solved 'Hidden Message' for 200 points",
+          "[2023-05-11 11:30] BinaryNinja attempted 'Buffer Overflow'",
+          "[2023-05-11 09:15] WebWizard solved 'XSS Challenge' for 200 points",
+          "[2023-05-10 22:10] CryptoQueen attempted 'Caesar's Secret'",
+          "[2023-05-10 20:45] CaptainCyber solved 'Caesar's Secret' for 100 points",
+          "[2023-05-10 18:20] BinaryNinja downloaded 'Buffer Overflow' challenge files",
+          "[2023-05-10 16:55] WebWizard downloaded 'XSS Challenge' challenge files",
+          "----------------------------",
+          "$ _"
+        ]}
+      />
+    </div>
   );
-}
+};
 
 export default Team;

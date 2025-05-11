@@ -1,22 +1,14 @@
-import { useRef, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import Terminal from '../components/Terminal';
 import { leaderboardData } from '../data/mockData';
 
-function Leaderboard() {
-  const terminalRef = useRef(null);
+const Leaderboard = () => {
+  const [showTerminal, setShowTerminal] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      const terminal = document.getElementById('terminal-leaderboard');
-      if (terminal) {
-        const scrollPosition = window.scrollY;
-        const visualHeight = document.getElementById('visual-leaderboard').clientHeight;
-        const triggerPosition = visualHeight - 100;
-        
-        if (scrollPosition > triggerPosition) {
-          terminal.classList.add('animate__animated', 'animate__fadeIn');
-          terminal.style.visibility = 'visible';
-        }
+      if (window.scrollY > 200) {
+        setShowTerminal(true);
       }
     };
 
@@ -24,121 +16,132 @@ function Leaderboard() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Format leaderboard data for terminal display
+  const formatLeaderboardForTerminal = () => {
+    return [
+      "$ cat /leaderboard/top_10.log",
+      "Loading leaderboard data...",
+      "----------------------------",
+      "RANK | TEAM               | SCORE  | SOLVED",
+      "-----+--------------------+--------+-------",
+      ...leaderboardData.slice(0, 10).map(team => 
+        `${team.rank.toString().padEnd(5)}| ${team.team.padEnd(20)}| ${team.score.toString().padEnd(8)}| ${team.solved}`
+      ),
+      "----------------------------",
+      "$ _"
+    ];
+  };
+
   return (
-    <section className="py-12 px-6">
-      <div className="max-w-6xl mx-auto">
-        <h1 className="text-3xl font-bold font-mono mb-8">
-          <i className="fas fa-trophy text-terminal mr-2"></i>
-          Leaderboard
-        </h1>
-        
-        {/* Visual Leaderboard */}
-        <div id="visual-leaderboard" className="bg-dark-200 border border-dark-100 rounded-lg shadow-lg p-6 mb-12">
-          {/* Top 3 Teams */}
-          <div className="flex flex-col md:flex-row justify-center items-end space-y-6 md:space-y-0 md:space-x-8 mb-12">
-            {/* 2nd Place */}
-            <div className="order-2 md:order-1 flex flex-col items-center">
-              <div className="bg-silver text-dark-300 w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold mb-4">
-                2
-              </div>
-              <div className="h-32 w-24 bg-dark-100 rounded-t-lg flex items-end justify-center">
-                <div className="text-center pb-2">
-                  <p className="font-bold text-silver">{leaderboardData[1].team}</p>
-                  <p className="text-sm">{leaderboardData[1].score} pts</p>
-                </div>
-              </div>
-            </div>
-            
-            {/* 1st Place */}
-            <div className="order-1 md:order-2 flex flex-col items-center">
-              <div className="bg-gold text-dark-300 w-20 h-20 rounded-full flex items-center justify-center text-3xl font-bold mb-4">
-                1
-              </div>
-              <div className="h-40 w-24 bg-dark-100 rounded-t-lg flex items-end justify-center">
-                <div className="text-center pb-2">
-                  <p className="font-bold text-gold">{leaderboardData[0].team}</p>
-                  <p className="text-sm">{leaderboardData[0].score} pts</p>
-                </div>
-              </div>
-            </div>
-            
-            {/* 3rd Place */}
-            <div className="order-3 flex flex-col items-center">
-              <div className="bg-bronze text-dark-300 w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold mb-4">
-                3
-              </div>
-              <div className="h-28 w-24 bg-dark-100 rounded-t-lg flex items-end justify-center">
-                <div className="text-center pb-2">
-                  <p className="font-bold text-bronze">{leaderboardData[2].team}</p>
-                  <p className="text-sm">{leaderboardData[2].score} pts</p>
-                </div>
+    <div className="container">
+      <h1 className="terminal-text text-2xl mb-6">Leaderboard</h1>
+      
+      {/* Visual Podium */}
+      <div className="card mb-8">
+        <div className="flex justify-center items-end h-64 relative mb-8">
+          {/* Second Place */}
+          <div className="absolute" style={{ left: 'calc(25% - 50px)', bottom: 0 }}>
+            <div className="text-center">
+              <div className="text-silver font-bold mb-2">{leaderboardData[1].team}</div>
+              <div className="bg-secondary-bg w-[100px] h-[120px] flex items-center justify-center rounded-t-md">
+                <span className="text-silver text-4xl font-bold">2</span>
               </div>
             </div>
           </div>
           
-          {/* Stats Summary */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
-            <div className="p-4 bg-dark-100 rounded-lg">
-              <p className="text-center text-light text-opacity-70 mb-1">Teams Participating</p>
-              <p className="text-center text-2xl font-bold text-terminal">125</p>
-            </div>
-            <div className="p-4 bg-dark-100 rounded-lg">
-              <p className="text-center text-light text-opacity-70 mb-1">Challenges Solved</p>
-              <p className="text-center text-2xl font-bold text-cyberblue">1,843</p>
-            </div>
-            <div className="p-4 bg-dark-100 rounded-lg">
-              <p className="text-center text-light text-opacity-70 mb-1">Highest Score</p>
-              <p className="text-center text-2xl font-bold text-gold">{leaderboardData[0].score}</p>
+          {/* First Place */}
+          <div className="absolute" style={{ left: 'calc(50% - 50px)', bottom: 0 }}>
+            <div className="text-center">
+              <div className="text-gold font-bold mb-2">{leaderboardData[0].team}</div>
+              <div className="bg-secondary-bg w-[100px] h-[160px] flex items-center justify-center rounded-t-md">
+                <span className="text-gold text-4xl font-bold">1</span>
+              </div>
             </div>
           </div>
           
-          {/* Scroll prompt */}
-          <div className="text-center text-light text-opacity-70 mt-8">
-            <p>Scroll down for detailed rankings</p>
-            <i className="fas fa-chevron-down animate-bounce mt-2"></i>
+          {/* Third Place */}
+          <div className="absolute" style={{ left: 'calc(75% - 50px)', bottom: 0 }}>
+            <div className="text-center">
+              <div className="text-bronze font-bold mb-2">{leaderboardData[2].team}</div>
+              <div className="bg-secondary-bg w-[100px] h-[100px] flex items-center justify-center rounded-t-md">
+                <span className="text-bronze text-4xl font-bold">3</span>
+              </div>
+            </div>
           </div>
+          
+          {/* Base */}
+          <div className="absolute bottom-0 w-full h-4 bg-terminal-green"></div>
         </div>
         
-        {/* Terminal-style Leaderboard */}
-        <div id="terminal-leaderboard" style={{ visibility: 'hidden' }}>
-          <Terminal 
-            title="leaderboard.sh"
-            initialCommand="./view_leaderboard.sh --full"
-            outputLines={[
-              "Generating leaderboard... Done.",
-              {
-                content: (
-                  <table className="w-full text-left">
-                    <thead>
-                      <tr>
-                        <th className="pb-2 pr-4 text-status-info">#</th>
-                        <th className="pb-2 pr-4 text-status-info">Team</th>
-                        <th className="pb-2 pr-4 text-status-info">Score</th>
-                        <th className="pb-2 text-status-info">Solved</th>
-                        <th className="pb-2 text-status-info">Last Solve</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {leaderboardData.map((team, index) => (
-                        <tr key={index} className={team.color || ""}>
-                          <td className="py-1 pr-4">{team.rank}</td>
-                          <td className="py-1 pr-4">{team.team}</td>
-                          <td className="py-1 pr-4">{team.score}</td>
-                          <td className="py-1 pr-4">{team.solved}</td>
-                          <td className="py-1">{team.lastSolve}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                )
-              }
-            ]}
-            ref={terminalRef}
-          />
+        {/* Top 3 team info */}
+        <div className="grid grid-cols-3 gap-4">
+          <div className="text-center">
+            <div className="text-silver text-xl">{leaderboardData[1].team}</div>
+            <div className="text-silver font-bold">{leaderboardData[1].score} pts</div>
+            <div className="text-sm text-muted">{leaderboardData[1].solved} challenges</div>
+          </div>
+          <div className="text-center">
+            <div className="text-gold text-xl">{leaderboardData[0].team}</div>
+            <div className="text-gold font-bold">{leaderboardData[0].score} pts</div>
+            <div className="text-sm text-muted">{leaderboardData[0].solved} challenges</div>
+          </div>
+          <div className="text-center">
+            <div className="text-bronze text-xl">{leaderboardData[2].team}</div>
+            <div className="text-bronze font-bold">{leaderboardData[2].score} pts</div>
+            <div className="text-sm text-muted">{leaderboardData[2].solved} challenges</div>
+          </div>
         </div>
       </div>
-    </section>
+      
+      {/* Leaderboard Table */}
+      <div className="card mb-8">
+        <h2 className="terminal-text text-xl mb-4">Full Rankings</h2>
+        <div className="overflow-x-auto">
+          <table className="w-full">
+            <thead>
+              <tr className="border-b border-border-color">
+                <th className="text-left py-2 px-4 terminal-text">#</th>
+                <th className="text-left py-2 px-4 terminal-text">Team</th>
+                <th className="text-left py-2 px-4 terminal-text">Score</th>
+                <th className="text-left py-2 px-4 terminal-text">Solved</th>
+              </tr>
+            </thead>
+            <tbody>
+              {leaderboardData.map(team => (
+                <tr key={team.id} className="border-b border-border-color hover:bg-tertiary-bg">
+                  <td className="py-3 px-4">
+                    {team.rank <= 3 ? (
+                      <span className={`
+                        ${team.rank === 1 ? 'text-gold' : team.rank === 2 ? 'text-silver' : 'text-bronze'}
+                        font-bold
+                      `}>
+                        {team.rank}
+                      </span>
+                    ) : team.rank}
+                  </td>
+                  <td className="py-3 px-4">{team.team}</td>
+                  <td className="py-3 px-4">{team.score}</td>
+                  <td className="py-3 px-4">{team.solved}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      
+      {/* Terminal view that appears when scrolled */}
+      <div 
+        className={`fixed bottom-20 right-5 w-96 transition-opacity duration-500 ${
+          showTerminal ? 'opacity-100' : 'opacity-0 pointer-events-none'
+        }`}
+      >
+        <Terminal
+          title="top_teams.sh"
+          lines={formatLeaderboardForTerminal()}
+        />
+      </div>
+    </div>
   );
-}
+};
 
 export default Leaderboard;

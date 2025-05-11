@@ -1,136 +1,80 @@
-import { useState, useEffect } from 'react';
-import { Link } from 'wouter';
+import { Link } from 'react-router-dom';
 import Terminal from '../components/Terminal';
-import { eventInfo, announcements, categories } from '../data/mockData';
-import { getCountdownTimer } from '../lib/utils';
+import { eventInfo } from '../data/mockData';
 
-function Home() {
-  const [countdown, setCountdown] = useState({
-    days: '02',
-    hours: '18',
-    minutes: '45',
-    seconds: '32'
-  });
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCountdown(getCountdownTimer(eventInfo.endDate));
-    }, 1000);
-
-    return () => clearInterval(timer);
-  }, []);
-
+const Home = () => {
   return (
-    <section className="py-12 px-6">
-      <div className="max-w-7xl mx-auto">
-        {/* Hero Section */}
-        <div className="text-center mb-12">
-          <h1 className="text-4xl md:text-5xl font-bold font-mono mb-4">
-            <span className="text-terminal">Cyber</span>
-            <span className="text-cyberblue">CTF</span>
-            <span className="text-light"> 2023</span>
-          </h1>
-          <p className="text-xl md:text-2xl font-light text-light max-w-3xl mx-auto mt-4">
-            Test your hacking skills in the ultimate security competition
-          </p>
-          <div className="mt-8 flex justify-center space-x-4">
-            <Link href="/challenges" className="bg-terminal text-dark-300 hover:bg-opacity-80 transition font-medium font-mono py-3 px-6 rounded-md">
-              Start Hacking
-            </Link>
-            <Link href="/leaderboard" className="border border-cyberblue text-cyberblue hover:bg-cyberblue hover:bg-opacity-20 transition font-medium font-mono py-3 px-6 rounded-md">
-              View Leaderboard
-            </Link>
-          </div>
+    <div className="container">
+      <section className="text-center mb-8">
+        <h1 className="terminal-text text-4xl mb-2">Welcome to TAC/CTF</h1>
+        <div className="typing-effect terminal-text mb-4" style={{ maxWidth: "600px" }}>
+          Test your hacking skills in the ultimate cybersecurity competition
         </div>
-
-        {/* Event Countdown */}
-        <div className="bg-dark-200 border border-dark-100 rounded-lg shadow-lg p-6 md:p-8 max-w-3xl mx-auto">
-          <div className="flex justify-between items-center mb-6">
-            <h2 className="text-xl font-bold font-mono text-terminal">Event Status</h2>
-            <span className="bg-status-success px-3 py-1 text-dark-300 text-sm font-medium rounded-full font-mono">
-              {eventInfo.status}
-            </span>
-          </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
-            <div className="bg-dark-300 rounded-lg p-4">
-              <span className="text-terminal text-3xl font-bold font-mono">{countdown.days}</span>
-              <span className="block text-light text-sm">Days</span>
+        <div className="flex justify-center gap-4 mt-6">
+          <Link to="/challenges" className="btn">
+            View Challenges
+          </Link>
+          <Link to="/leaderboard" className="btn" style={{ backgroundColor: 'var(--accent-blue)' }}>
+            Leaderboard
+          </Link>
+        </div>
+      </section>
+      
+      <section className="mb-8">
+        <div className="card">
+          <h2 className="terminal-text text-xl mb-4">Event Status</h2>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div className="bg-secondary-bg p-4 rounded-md text-center">
+              <div className="terminal-text">{eventInfo.status}</div>
+              <div className="text-sm text-muted">Status</div>
             </div>
-            <div className="bg-dark-300 rounded-lg p-4">
-              <span className="text-terminal text-3xl font-bold font-mono">{countdown.hours}</span>
-              <span className="block text-light text-sm">Hours</span>
+            <div className="bg-secondary-bg p-4 rounded-md text-center">
+              <div className="terminal-text">{eventInfo.timeRemaining}</div>
+              <div className="text-sm text-muted">Time Remaining</div>
             </div>
-            <div className="bg-dark-300 rounded-lg p-4">
-              <span className="text-terminal text-3xl font-bold font-mono">{countdown.minutes}</span>
-              <span className="block text-light text-sm">Minutes</span>
+            <div className="bg-secondary-bg p-4 rounded-md text-center">
+              <div className="terminal-text">{eventInfo.registeredTeams}</div>
+              <div className="text-sm text-muted">Teams</div>
             </div>
-            <div className="bg-dark-300 rounded-lg p-4">
-              <span className="text-terminal text-3xl font-bold font-mono">{countdown.seconds}</span>
-              <span className="block text-light text-sm">Seconds</span>
+            <div className="bg-secondary-bg p-4 rounded-md text-center">
+              <div className="terminal-text">{eventInfo.totalChallenges}</div>
+              <div className="text-sm text-muted">Challenges</div>
             </div>
           </div>
         </div>
-
-        {/* Event Stats */}
-        <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-dark-200 border border-dark-100 rounded-lg p-6 text-center">
-            <i className="fas fa-users text-4xl text-cyberblue mb-4"></i>
-            <h3 className="text-xl font-bold font-mono mb-2">{eventInfo.teamsRegistered}</h3>
-            <p className="text-light text-opacity-80">Teams Registered</p>
-          </div>
-          <div className="bg-dark-200 border border-dark-100 rounded-lg p-6 text-center">
-            <i className="fas fa-flag text-4xl text-hotpink mb-4"></i>
-            <h3 className="text-xl font-bold font-mono mb-2">{eventInfo.challengesAvailable}</h3>
-            <p className="text-light text-opacity-80">Challenges Available</p>
-          </div>
-          <div className="bg-dark-200 border border-dark-100 rounded-lg p-6 text-center">
-            <i className="fas fa-trophy text-4xl text-terminal mb-4"></i>
-            <h3 className="text-xl font-bold font-mono mb-2">{eventInfo.prizePool}</h3>
-            <p className="text-light text-opacity-80">Prize Pool</p>
-          </div>
+      </section>
+      
+      <section className="mb-8">
+        <h2 className="terminal-text text-xl mb-4">Latest Announcements</h2>
+        <Terminal 
+          title="announcements.log"
+          lines={[
+            "$ cat /announcements/latest.log",
+            "Loading latest announcements...",
+            "----------------------------",
+            `[${new Date().toLocaleDateString()}] Welcome to the CTF Platform!`,
+            "This is where you'll receive important updates about the competition.",
+            "----------------------------",
+            "$ _"
+          ]}
+          typing={true}
+        />
+      </section>
+      
+      <section className="mb-8">
+        <h2 className="terminal-text text-xl mb-4">Quick Start Guide</h2>
+        <div className="card">
+          <ol className="list-decimal pl-6 terminal-text">
+            <li className="mb-2">Join a team or create your own</li>
+            <li className="mb-2">Browse available challenges</li>
+            <li className="mb-2">Solve challenges to earn points</li>
+            <li className="mb-2">Check the leaderboard for your ranking</li>
+            <li className="mb-2">Watch for announcements for hints and updates</li>
+          </ol>
         </div>
-
-        {/* Latest Announcements Preview */}
-        <div className="mt-16">
-          <div className="flex justify-between items-center mb-6">
-            <h2 className="text-2xl font-bold font-mono">Latest Announcements</h2>
-            <Link href="/announcements" className="text-cyberblue hover:underline font-mono">
-              View All <i className="fas fa-arrow-right ml-1"></i>
-            </Link>
-          </div>
-          <Terminal 
-            title="announcements.sh"
-            initialCommand="cat latest_announcements.txt"
-            outputLines={[
-              `[${announcements[0].timestamp}] ${announcements[0].title}: ${announcements[0].content}`,
-              `[${announcements[1].timestamp}] ${announcements[1].content}`
-            ]}
-          />
-        </div>
-
-        {/* Categories Preview */}
-        <div className="mt-16">
-          <h2 className="text-2xl font-bold font-mono mb-6">Challenge Categories</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {categories.map((category, index) => (
-              <div key={index} className="bg-dark-200 border border-dark-100 hover:border-terminal rounded-lg p-6 transition-all cursor-pointer">
-                <div className="flex justify-between items-start">
-                  <div>
-                    <h3 className={`text-lg font-bold font-mono ${category.color} mb-2`}>{category.name}</h3>
-                    <p className="text-light text-opacity-80 text-sm">{category.description}</p>
-                  </div>
-                  <i className={`fas ${category.icon} text-2xl ${category.color}`}></i>
-                </div>
-                <div className="mt-4">
-                  <span className="text-xs font-medium text-light">{category.count} challenges</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
+      </section>
+    </div>
   );
-}
+};
 
 export default Home;

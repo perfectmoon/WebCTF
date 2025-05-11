@@ -1,82 +1,67 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState, useEffect } from 'react';
+import '../styles/terminal.css';
 
-function Terminal({ title, initialCommand, commands, outputLines, height = 'auto', fullHeight = false }) {
-  const [cursorVisible, setCursorVisible] = useState(true);
-  const terminalBodyRef = useRef(null);
-
+const Terminal = ({ title = 'terminal', lines = [], typing = false, initialDelay = 500 }) => {
+  const [visibleLines, setVisibleLines] = useState([]);
+  const [showCursor, setShowCursor] = useState(true);
+  
   useEffect(() => {
-    // Blink cursor effect
-    const interval = setInterval(() => {
-      setCursorVisible(prev => !prev);
+    // Cursor blinking effect
+    const cursorInterval = setInterval(() => {
+      setShowCursor(prev => !prev);
     }, 500);
-
-    return () => clearInterval(interval);
+    
+    return () => clearInterval(cursorInterval);
   }, []);
-
+  
   useEffect(() => {
-    // Scroll to bottom when output changes
-    if (terminalBodyRef.current) {
-      terminalBodyRef.current.scrollTop = terminalBodyRef.current.scrollHeight;
+    if (!typing) {
+      setVisibleLines(lines);
+      return;
     }
-  }, [outputLines]);
-
-  const terminalClasses = fullHeight ? "terminal h-full" : `terminal ${height}`;
-
+    
+    setVisibleLines([]);
+    
+    // Typing effect
+    let currentLineIndex = 0;
+    const typeNextLine = () => {
+      if (currentLineIndex < lines.length) {
+        setVisibleLines(prev => [...prev, lines[currentLineIndex]]);
+        currentLineIndex++;
+        
+        // Schedule next line with random delay to simulate typing
+        setTimeout(typeNextLine, Math.random() * 1000 + 500);
+      }
+    };
+    
+    // Start typing after initial delay
+    const timer = setTimeout(typeNextLine, initialDelay);
+    
+    return () => {
+      clearTimeout(timer);
+    };
+  }, [lines, typing, initialDelay]);
+  
   return (
-    <div className={terminalClasses}>
-      <div className="terminal-header">
-        <div className="flex items-center">
-          <div className="dot dot-red"></div>
-          <div className="dot dot-yellow"></div>
-          <div className="dot dot-green"></div>
-        </div>
-        <div className="text-xs text-light text-opacity-70">{title || 'terminal.sh'}</div>
+    <div className="terminal">
+      <div className="terminal-controls">
+        <div className="terminal-control terminal-close"></div>
+        <div className="terminal-control terminal-minimize"></div>
+        <div className="terminal-control terminal-expand"></div>
       </div>
-      <div className="terminal-body" ref={terminalBodyRef}>
-        {initialCommand && (
-          <p className="terminal-line">
-            <span className="terminal-prompt">admin@cyberctf:~$</span>
-            <span className="terminal-command">{initialCommand}</span>
-          </p>
-        )}
-        
-        {commands && commands.map((cmd, index) => (
-          <p key={`cmd-${index}`} className="terminal-line">
-            <span className="terminal-prompt">{cmd.prompt || 'admin@cyberctf:~$'}</span>
-            <span className="terminal-command">{cmd.text}</span>
-          </p>
+      <div className="terminal-title">{title}</div>
+      <div className="terminal-content">
+        {visibleLines.map((line, index) => (
+          <div key={index} className="terminal-line">
+            {line}
+          </div>
         ))}
-        
-        {outputLines && outputLines.map((line, index) => {
-          if (typeof line === 'string') {
-            return (
-              <p key={`line-${index}`} className="terminal-line terminal-output">
-                {line}
-              </p>
-            );
-          } else {
-            // For complex line objects with formatting
-            return (
-              <div key={`line-${index}`} className={`terminal-line ${line.indent ? 'terminal-indent' : ''}`}>
-                {line.timestamp && <span className="terminal-timestamp">{line.timestamp}</span>}
-                {line.user && <span className={`terminal-user ${line.userClass || ''}`}>{line.user}</span>}
-                {line.action && <span className="terminal-action">{line.action}</span>}
-                {line.category && <span className={`terminal-category ${line.categoryClass || ''}`}>{line.category}</span>}
-                {line.challenge && <span className={`terminal-challenge ${line.status || ''}`}>{line.challenge}</span>}
-                {line.details && <span className="terminal-details">{line.details}</span>}
-                {line.content && <span className={line.class || ''}>{line.content}</span>}
-              </div>
-            );
-          }
-        })}
-        
-        <p className="terminal-line mt-4">
-          <span className="terminal-prompt">admin@cyberctf:~$</span>
-          <span className={`cursor ${cursorVisible ? 'visible' : 'invisible'}`}></span>
-        </p>
+        <div className="terminal-prompt">
+          {showCursor && <span className="terminal-cursor"></span>}
+        </div>
       </div>
     </div>
   );
-}
+};
 
 export default Terminal;

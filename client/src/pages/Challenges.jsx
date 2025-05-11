@@ -1,55 +1,49 @@
 import { useState } from 'react';
-import { challenges, categories } from '../data/mockData';
-import { getCategoryClass, getDifficultyClass, filterChallenges } from '../lib/utils';
+import { challenges, challengeCategories } from '../data/mockData';
 
-function Challenges() {
+const Challenges = () => {
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [selectedDifficulty, setSelectedDifficulty] = useState('all');
-  const [selectedStatus, setSelectedStatus] = useState('all');
-  const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = 6;
-
+  const [selectedChallenge, setSelectedChallenge] = useState(null);
+  
   const filteredChallenges = challenges.filter(challenge => {
-    const categoryMatch = selectedCategory === 'all' || challenge.category.toLowerCase() === selectedCategory.toLowerCase();
-    const difficultyMatch = selectedDifficulty === 'all' || challenge.difficulty.toLowerCase() === selectedDifficulty.toLowerCase();
-    const statusMatch = selectedStatus === 'all' || 
-                       (selectedStatus === 'solved' && challenge.solved) || 
-                       (selectedStatus === 'unsolved' && !challenge.solved);
-    
-    return categoryMatch && difficultyMatch && statusMatch;
+    if (selectedCategory !== 'all' && challenge.category !== selectedCategory) return false;
+    if (selectedDifficulty !== 'all' && challenge.difficulty !== selectedDifficulty) return false;
+    return true;
   });
-
-  const totalPages = Math.ceil(filteredChallenges.length / itemsPerPage);
-  const paginatedChallenges = filteredChallenges.slice(
-    (currentPage - 1) * itemsPerPage,
-    currentPage * itemsPerPage
-  );
-
+  
+  const getDifficultyColor = (difficulty) => {
+    switch (difficulty.toLowerCase()) {
+      case 'easy': return 'var(--terminal-green)';
+      case 'medium': return 'var(--accent-blue)';
+      case 'hard': return 'var(--accent-purple)';
+      default: return 'var(--terminal-green)';
+    }
+  };
+  
   return (
-    <section className="py-12 px-6">
-      <div className="max-w-7xl mx-auto">
-        <h1 className="text-3xl font-bold font-mono mb-8">
-          <i className="fas fa-flag text-terminal mr-2"></i>
-          Challenges
-        </h1>
-        
-        {/* Filters */}
-        <div className="bg-dark-200 border border-dark-100 rounded-lg p-6 mb-8">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="flex flex-wrap gap-4">
+    <div className="container">
+      <h1 className="terminal-text text-2xl mb-6">Challenges</h1>
+      
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="md:col-span-2">
+          {/* Filters */}
+          <div className="card mb-6">
+            <div className="flex flex-wrap gap-4 mb-4">
               <button 
-                className={`${selectedCategory === 'all' ? 'bg-terminal text-dark-300' : 'text-light hover:bg-dark-100'} px-4 py-2 rounded-md text-sm font-medium`}
+                className={`px-3 py-2 rounded-md text-sm ${selectedCategory === 'all' ? 'bg-terminal-green text-terminal-black' : 'bg-secondary-bg'}`}
                 onClick={() => setSelectedCategory('all')}
               >
                 All Categories
               </button>
               
-              {categories.map((category, index) => (
+              {challengeCategories.map(category => (
                 <button 
-                  key={index}
-                  className={`${selectedCategory === category.name.toLowerCase() ? 'bg-terminal text-dark-300' : 'text-light hover:bg-dark-100'} px-4 py-2 rounded-md text-sm font-medium`}
-                  onClick={() => setSelectedCategory(category.name.toLowerCase())}
+                  key={category.id}
+                  className={`px-3 py-2 rounded-md text-sm ${selectedCategory === category.name ? 'bg-terminal-green text-terminal-black' : 'bg-secondary-bg'}`}
+                  onClick={() => setSelectedCategory(category.name)}
                 >
+                  <i className={`fas ${category.icon} mr-2`}></i>
                   {category.name}
                 </button>
               ))}
@@ -57,113 +51,131 @@ function Challenges() {
             
             <div className="flex gap-4">
               <select 
-                className="bg-dark-100 text-light border border-dark-100 rounded-md px-3 py-2 text-sm"
                 value={selectedDifficulty}
                 onChange={(e) => setSelectedDifficulty(e.target.value)}
+                className="bg-secondary-bg p-2 rounded-md border border-border-color text-sm"
               >
                 <option value="all">All Difficulties</option>
-                <option value="easy">Easy</option>
-                <option value="medium">Medium</option>
-                <option value="hard">Hard</option>
-              </select>
-              
-              <select 
-                className="bg-dark-100 text-light border border-dark-100 rounded-md px-3 py-2 text-sm"
-                value={selectedStatus}
-                onChange={(e) => setSelectedStatus(e.target.value)}
-              >
-                <option value="all">All Status</option>
-                <option value="solved">Solved</option>
-                <option value="unsolved">Unsolved</option>
+                <option value="Easy">Easy</option>
+                <option value="Medium">Medium</option>
+                <option value="Hard">Hard</option>
               </select>
             </div>
           </div>
-        </div>
-        
-        {/* Challenge Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {paginatedChallenges.map((challenge) => (
-            <div key={challenge.id} className="challenge-card p-6">
-              <div className="flex justify-between items-start mb-4">
-                <div>
-                  <span className={`inline-block ${getCategoryClass(challenge.category)} text-xs px-2 py-1 rounded font-mono mb-2`}>
+          
+          {/* Challenge Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {filteredChallenges.map(challenge => (
+              <div 
+                key={challenge.id} 
+                className={`card cursor-pointer ${selectedChallenge?.id === challenge.id ? 'border-terminal-green' : ''}`}
+                onClick={() => setSelectedChallenge(challenge)}
+              >
+                <div className="flex justify-between items-start mb-3">
+                  <span 
+                    className="inline-block px-3 py-1 rounded-full text-xs"
+                    style={{ backgroundColor: 'var(--secondary-bg)' }}
+                  >
                     {challenge.category}
                   </span>
-                  <h3 className="text-lg font-bold">{challenge.name}</h3>
+                  <span 
+                    className="inline-block px-3 py-1 rounded-full text-xs"
+                    style={{ 
+                      backgroundColor: 'var(--secondary-bg)',
+                      color: getDifficultyColor(challenge.difficulty)
+                    }}
+                  >
+                    {challenge.difficulty}
+                  </span>
                 </div>
-                <span className={`inline-block ${challenge.solved ? 'bg-dark-100 text-gray-400' : 'bg-green-900 bg-opacity-50 text-terminal'} text-xs px-2 py-1 rounded font-mono`}>
-                  {challenge.points} pts
-                </span>
+                <h3 className="text-lg mb-2">{challenge.name}</h3>
+                <p className="text-sm text-muted mb-3">{challenge.description}</p>
+                <div className="flex justify-between items-center">
+                  <span className="terminal-text">{challenge.points} pts</span>
+                  {challenge.solved && (
+                    <span className="text-xs px-2 py-1 rounded-full bg-terminal-green text-terminal-black">
+                      Solved
+                    </span>
+                  )}
+                </div>
               </div>
-              <p className="text-light text-opacity-80 text-sm mb-4">{challenge.description}</p>
-              <div className="flex justify-between items-center">
-                <span className={`text-xs font-medium ${getDifficultyClass(challenge.difficulty)}`}>
-                  {challenge.difficulty}
-                </span>
-                {challenge.solved ? (
-                  <button className="bg-terminal text-dark-300 text-sm px-3 py-1 rounded-md">
-                    Solved <i className="fas fa-check ml-1"></i>
-                  </button>
-                ) : (
-                  <button className="bg-dark-100 hover:bg-terminal hover:text-dark-300 text-terminal text-sm px-3 py-1 rounded-md transition-colors">
-                    Solve Challenge
-                  </button>
-                )}
+            ))}
+            
+            {filteredChallenges.length === 0 && (
+              <div className="col-span-2 text-center p-8">
+                <p className="terminal-text">No challenges match your filters</p>
               </div>
-            </div>
-          ))}
+            )}
+          </div>
         </div>
         
-        {/* Pagination */}
-        {totalPages > 1 && (
-          <div className="mt-8 flex justify-center">
-            <nav className="inline-flex rounded-md shadow-sm">
-              <button 
-                className="inline-flex items-center px-3 py-2 text-sm font-medium bg-dark-200 text-light rounded-l-md hover:bg-dark-100 disabled:opacity-50"
-                onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
-                disabled={currentPage === 1}
-              >
-                <i className="fas fa-chevron-left mr-1"></i> Previous
-              </button>
-              
-              {Array.from({ length: Math.min(totalPages, 5) }, (_, i) => {
-                const pageNum = i + 1;
-                return (
-                  <button 
-                    key={i}
-                    className={`inline-flex items-center px-3 py-2 text-sm font-medium ${pageNum === currentPage ? 'bg-terminal text-dark-300' : 'bg-dark-200 text-light hover:bg-dark-100'}`}
-                    onClick={() => setCurrentPage(pageNum)}
+        {/* Challenge Details */}
+        <div>
+          <div className="card sticky top-4">
+            {selectedChallenge ? (
+              <div>
+                <div className="flex justify-between items-start mb-4">
+                  <h2 className="terminal-text text-xl">{selectedChallenge.name}</h2>
+                  <span 
+                    className="inline-block px-3 py-1 rounded-full text-xs"
+                    style={{ 
+                      backgroundColor: 'var(--secondary-bg)',
+                      color: getDifficultyColor(selectedChallenge.difficulty)
+                    }}
                   >
-                    {pageNum}
-                  </button>
-                );
-              })}
-              
-              {totalPages > 5 && (
-                <>
-                  <span className="inline-flex items-center px-3 py-2 text-sm font-medium bg-dark-200 text-light">...</span>
-                  <button 
-                    className={`inline-flex items-center px-3 py-2 text-sm font-medium ${totalPages === currentPage ? 'bg-terminal text-dark-300' : 'bg-dark-200 text-light hover:bg-dark-100'}`}
-                    onClick={() => setCurrentPage(totalPages)}
-                  >
-                    {totalPages}
-                  </button>
-                </>
-              )}
-              
-              <button 
-                className="inline-flex items-center px-3 py-2 text-sm font-medium bg-dark-200 text-light rounded-r-md hover:bg-dark-100 disabled:opacity-50"
-                onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
-                disabled={currentPage === totalPages}
-              >
-                Next <i className="fas fa-chevron-right ml-1"></i>
-              </button>
-            </nav>
+                    {selectedChallenge.difficulty}
+                  </span>
+                </div>
+                
+                <div className="mb-4">
+                  <p className="mb-2">{selectedChallenge.description}</p>
+                  <div className="flex items-center mt-4">
+                    <span className="terminal-text text-lg mr-4">{selectedChallenge.points} pts</span>
+                    <span className="text-sm text-muted">Category: {selectedChallenge.category}</span>
+                  </div>
+                </div>
+                
+                <div className="mb-4 p-3 bg-tertiary-bg rounded-md">
+                  <h3 className="text-sm text-muted mb-2">Download</h3>
+                  <div className="flex items-center">
+                    <i className="fas fa-file-download mr-2"></i>
+                    <span className="terminal-text">challenge-files.zip</span>
+                  </div>
+                </div>
+                
+                <div className="mb-4">
+                  <h3 className="text-sm text-muted mb-2">Submit Flag</h3>
+                  <div className="flex">
+                    <input 
+                      type="text" 
+                      placeholder="CTF{your_flag_here}" 
+                      className="bg-tertiary-bg border border-border-color p-2 rounded-l-md flex-1"
+                    />
+                    <button className="bg-terminal-green text-terminal-black p-2 rounded-r-md">
+                      Submit
+                    </button>
+                  </div>
+                </div>
+                
+                {selectedChallenge.solved && (
+                  <div className="p-3 bg-tertiary-bg rounded-md">
+                    <div className="flex items-center text-terminal-green">
+                      <i className="fas fa-check-circle mr-2"></i>
+                      <span>Challenge Solved!</span>
+                    </div>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <div className="text-center p-8">
+                <p className="terminal-text">Select a challenge to view details</p>
+              </div>
+            )}
           </div>
-        )}
+        </div>
       </div>
-    </section>
+    </div>
   );
-}
+};
 
 export default Challenges;
