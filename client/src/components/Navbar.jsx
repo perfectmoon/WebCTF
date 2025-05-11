@@ -3,8 +3,8 @@ import { userProfile } from '../data/mockData';
 
 const Navbar = () => {
   return (
-    <header className="fixed top-0 left-0 w-full z-100 bg-terminal-black border-b border-terminal-green shadow-lg">
-      <div className="container px-4 py-3 flex items-center justify-between">
+    <header className="fixed top-0 left-0 w-full z-100 border-b border-terminal-green shadow-lg" style={{ backgroundColor: '#0a0a0a' }}>
+      <div className="mx-auto px-6 py-3 flex items-center justify-between" style={{ width: 'calc(100% - 32px)' }}>
         {/* Logo and Site Name - Left Side */}
         <Link to="/" className="flex items-center">
           <span className="text-2xl mr-2">🛡️</span>
