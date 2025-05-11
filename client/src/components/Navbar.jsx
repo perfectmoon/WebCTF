@@ -3,30 +3,34 @@ import { userProfile } from '../data/mockData';
 
 const Navbar = () => {
   return (
-    <header className="fixed top-0 left-0 w-full z-50 bg-secondary-bg border-b border-terminal-green">
-      <div className="container mx-auto px-4 py-3 flex items-center justify-between">
-        {/* Logo and Site Name */}
+    <header className="fixed top-0 left-0 w-full z-100 bg-terminal-black border-b border-terminal-green shadow-lg">
+      <div className="container px-4 py-3 flex items-center justify-between">
+        {/* Logo and Site Name - Left Side */}
         <Link to="/" className="flex items-center">
           <span className="text-2xl mr-2">🛡️</span>
           <span className="text-xl terminal-text font-bold">TANCTF</span>
         </Link>
         
-        {/* User Profile Section */}
-        <div className="flex items-center">
-          <div className="flex items-center bg-tertiary-bg rounded-full px-3 py-1 mr-4">
-            <span className="text-sm text-muted mr-2">Rank:</span>
-            <span className="text-sm terminal-text">#{userProfile.rank}</span>
+        {/* User Profile Section - Right Side */}
+        <div className="flex items-center bg-secondary-bg rounded-lg border border-border-color p-2">
+          {/* User Stats - Desktop View */}
+          <div className="hidden md:flex items-center mr-3">
+            <div className="flex items-center mr-3">
+              <span className="text-sm text-muted mr-1">Rank:</span>
+              <span className="text-sm terminal-text">#{userProfile.rank}</span>
+            </div>
+            
+            <div className="flex items-center">
+              <span className="text-sm text-muted mr-1">Points:</span>
+              <span className="text-sm terminal-text">{userProfile.score}</span>
+            </div>
           </div>
           
-          <div className="flex items-center bg-tertiary-bg rounded-full px-3 py-1 mr-4">
-            <span className="text-sm text-muted mr-2">Points:</span>
-            <span className="text-sm terminal-text">{userProfile.score}</span>
-          </div>
-          
+          {/* User Profile */}
           <Link to="/profile" className="flex items-center">
-            <div className="flex items-center bg-tertiary-bg rounded-full px-2 py-1">
-              <span className="text-xl mr-2">{userProfile.avatar}</span>
-              <span className="text-sm">{userProfile.username}</span>
+            <div className="bg-tertiary-bg rounded-full p-1 md:p-2 flex items-center">
+              <span className="text-xl mr-1 md:mr-2">{userProfile.avatar}</span>
+              <span className="text-xs md:text-sm">{userProfile.username}</span>
             </div>
           </Link>
         </div>
