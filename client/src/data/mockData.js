@@ -1,75 +1,173 @@
-// Mock data for the CTF platform
-
+// Event information
 export const eventInfo = {
-  name: "CyberCTF 2023",
+  name: "CyberSec CTF Challenge 2025",
   status: "Active",
-  timeRemaining: "48:12:33",
-  registeredTeams: 142,
-  totalChallenges: 36
+  startDate: "2025-05-01",
+  startTime: "09:00",
+  endDate: "2025-05-15",
+  endTime: "18:00",
+  location: "Virtual",
+  participants: 120,
+  description: "Welcome to the CyberSec CTF Challenge 2025! This Capture The Flag competition is designed to test your cybersecurity skills across various domains. Solve challenges, find flags, and compete with teams from around the world. The event features challenges in web exploitation, cryptography, reverse engineering, forensics, and more."
 };
 
+// Announcements data
 export const announcements = [
   {
     id: 1,
-    date: "2023-05-10",
-    time: "14:30",
-    title: "Welcome to CyberCTF 2023!",
-    content: "The competition has officially begun. Good luck to all participants!"
+    title: "Welcome to CyberSec CTF 2025!",
+    content: "Welcome to all participants! The competition has officially begun. All challenges are now live. Good luck and happy hacking!",
+    date: "2025-05-01",
+    time: "09:15"
   },
   {
     id: 2,
-    date: "2023-05-10",
-    time: "16:45",
-    title: "New Challenge Released",
-    content: "A new web challenge 'SQL Injection 101' has been added to the platform."
+    title: "New Challenge Released: Crypto Madness",
+    content: "We've just released a new challenge in the Cryptography category called 'Crypto Madness'. This is worth 300 points. Hint: Look beyond the obvious encoding.",
+    date: "2025-05-03",
+    time: "14:30"
   },
   {
     id: 3,
-    date: "2023-05-11",
-    time: "09:15",
     title: "Server Maintenance",
-    content: "The platform will be down for maintenance from 03:00 to 04:00 UTC tomorrow."
+    content: "We will be performing server maintenance today from 22:00 to 22:30 UTC. Some challenges might be temporarily unavailable during this period. We apologize for any inconvenience.",
+    date: "2025-05-05",
+    time: "18:45"
   },
   {
     id: 4,
-    date: "2023-05-11",
-    time: "12:00",
-    title: "Challenge Update",
-    content: "The 'Binary Exploitation 201' challenge has been updated with a hint."
+    title: "Hint for 'Binary Bomb'",
+    content: "Many teams are stuck on the 'Binary Bomb' challenge. Here's a hint: The overflow occurs in an unexpected place. Look at the error handling functions too.",
+    date: "2025-05-07",
+    time: "10:15"
   },
   {
     id: 5,
-    date: "2023-05-11",
-    time: "15:30",
-    title: "Midway Results",
-    content: "Team 'HackMasters' is currently in the lead with 4500 points!"
+    title: "Final Day Reminder",
+    content: "This is a reminder that the CTF will end tomorrow at 18:00 UTC. Make sure to submit all your flags before the deadline. The scoreboard will be frozen 1 hour before the end.",
+    date: "2025-05-14",
+    time: "12:00"
   }
 ];
 
+// Leaderboard data
 export const leaderboardData = [
-  { id: 1, rank: 1, team: "HackMasters", score: 4500, solved: 18 },
-  { id: 2, rank: 2, team: "ByteBusters", score: 4200, solved: 17 },
-  { id: 3, rank: 3, team: "CodeBreakers", score: 3800, solved: 15 },
-  { id: 4, rank: 4, team: "Cybernetics", score: 3500, solved: 14 },
-  { id: 5, rank: 5, team: "BinaryBombers", score: 3200, solved: 13 },
-  { id: 6, rank: 6, team: "HexHackers", score: 3000, solved: 12 },
-  { id: 7, rank: 7, team: "PacketPirates", score: 2800, solved: 11 },
-  { id: 8, rank: 8, team: "ShellShockers", score: 2600, solved: 10 },
-  { id: 9, rank: 9, team: "RootAccess", score: 2400, solved: 9 },
-  { id: 10, rank: 10, team: "BufferOverflow", score: 2200, solved: 8 },
-  { id: 11, rank: 11, team: "ZeroDays", score: 2000, solved: 7 },
-  { id: 12, rank: 12, team: "SQLInjectores", score: 1800, solved: 6 }
+  {
+    id: 1,
+    rank: 1,
+    team: "ByteBusters",
+    score: 4250,
+    solved: 17
+  },
+  {
+    id: 2,
+    rank: 2,
+    team: "HackMasters",
+    score: 3800,
+    solved: 15
+  },
+  {
+    id: 3,
+    rank: 3,
+    team: "CyberShadows",
+    score: 3650,
+    solved: 14
+  },
+  {
+    id: 4,
+    rank: 4,
+    team: "Shell Shocked",
+    score: 3200,
+    solved: 13
+  },
+  {
+    id: 5,
+    rank: 5,
+    team: "Bit Bandits",
+    score: 2900,
+    solved: 12
+  },
+  {
+    id: 6,
+    rank: 6,
+    team: "Binary Beasts",
+    score: 2750,
+    solved: 11
+  },
+  {
+    id: 7,
+    rank: 7,
+    team: "Kernel Panic",
+    score: 2500,
+    solved: 10
+  },
+  {
+    id: 8,
+    rank: 8,
+    team: "Overflow Crew",
+    score: 2300,
+    solved: 9
+  },
+  {
+    id: 9,
+    rank: 9,
+    team: "Zero-Day Heroes",
+    score: 2100,
+    solved: 8
+  },
+  {
+    id: 10,
+    rank: 10,
+    team: "Firewall Breakers",
+    score: 1900,
+    solved: 7
+  },
+  {
+    id: 11,
+    rank: 11,
+    team: "SQL Injectors",
+    score: 1750,
+    solved: 7
+  },
+  {
+    id: 12,
+    rank: 12,
+    team: "Hex Wizards",
+    score: 1600,
+    solved: 6
+  }
 ];
 
+// Challenge Categories
 export const challengeCategories = [
-  { id: 1, name: "Web", count: 8, icon: "fa-globe" },
-  { id: 2, name: "Crypto", count: 6, icon: "fa-key" },
-  { id: 3, name: "Forensics", count: 7, icon: "fa-search" },
-  { id: 4, name: "Binary", count: 5, icon: "fa-microchip" },
-  { id: 5, name: "Misc", count: 4, icon: "fa-puzzle-piece" },
-  { id: 6, name: "Reversing", count: 6, icon: "fa-undo" }
+  {
+    id: 1,
+    name: "Web",
+    icon: "fa-globe"
+  },
+  {
+    id: 2,
+    name: "Cryptography",
+    icon: "fa-lock"
+  },
+  {
+    id: 3,
+    name: "Reverse Engineering",
+    icon: "fa-cogs"
+  },
+  {
+    id: 4,
+    name: "Forensics",
+    icon: "fa-search"
+  },
+  {
+    id: 5,
+    name: "Pwn",
+    icon: "fa-bug"
+  }
 ];
 
+// Challenges data
 export const challenges = [
   {
     id: 1,
@@ -77,120 +175,197 @@ export const challenges = [
     category: "Web",
     difficulty: "Easy",
     points: 100,
-    solved: false,
-    description: "A simple login form vulnerable to SQL injection. Can you bypass it?"
+    description: "Find the vulnerability in the login form and extract the admin password.",
+    solved: true
   },
   {
     id: 2,
-    name: "Hidden Message",
-    category: "Crypto",
-    difficulty: "Medium",
-    points: 200,
-    solved: true,
-    description: "There's a hidden message in this image. Can you find it?"
-  },
-  {
-    id: 3,
-    name: "Memory Dump",
-    category: "Forensics",
-    difficulty: "Hard",
-    points: 300,
-    solved: false,
-    description: "Analyze this memory dump to find the key."
-  },
-  {
-    id: 4,
-    name: "Buffer Overflow",
-    category: "Binary",
-    difficulty: "Medium",
-    points: 250,
-    solved: false,
-    description: "Exploit the buffer overflow vulnerability to get the flag."
-  },
-  {
-    id: 5,
-    name: "Caesar's Secret",
-    category: "Crypto",
-    difficulty: "Easy",
-    points: 100,
-    solved: true,
-    description: "Decode this message encrypted with Caesar cipher."
-  },
-  {
-    id: 6,
-    name: "Network Packet Analysis",
-    category: "Forensics",
-    difficulty: "Medium",
-    points: 200,
-    solved: false,
-    description: "Analyze this PCAP file to find the malicious traffic."
-  },
-  {
-    id: 7,
-    name: "Reverse Engineering 101",
-    category: "Reversing",
-    difficulty: "Medium",
-    points: 250,
-    solved: false,
-    description: "Reverse engineer this binary to find the password."
-  },
-  {
-    id: 8,
     name: "XSS Challenge",
     category: "Web",
     difficulty: "Medium",
     points: 200,
-    solved: false,
-    description: "Exploit the XSS vulnerability to steal the admin cookie."
+    description: "Bypass the XSS filters and execute JavaScript on the admin's browser.",
+    solved: true
+  },
+  {
+    id: 3,
+    name: "Hidden Message",
+    category: "Cryptography",
+    difficulty: "Medium",
+    points: 200,
+    description: "Decrypt the message using the provided key and algorithm.",
+    solved: true
+  },
+  {
+    id: 4,
+    name: "Caesar's Secret",
+    category: "Cryptography",
+    difficulty: "Easy",
+    points: 100,
+    description: "Decode the message hidden with a classical cipher.",
+    solved: true
+  },
+  {
+    id: 5,
+    name: "Binary Bomb",
+    category: "Reverse Engineering",
+    difficulty: "Hard",
+    points: 300,
+    description: "Disarm the binary bomb by analyzing the assembly code and finding the correct inputs.",
+    solved: false
+  },
+  {
+    id: 6,
+    name: "Memory Dump",
+    category: "Forensics",
+    difficulty: "Medium",
+    points: 200,
+    description: "Analyze the memory dump and find the hidden password.",
+    solved: false
+  },
+  {
+    id: 7,
+    name: "Buffer Overflow",
+    category: "Pwn",
+    difficulty: "Hard",
+    points: 300,
+    description: "Exploit the buffer overflow vulnerability to get a shell on the server.",
+    solved: false
+  },
+  {
+    id: 8,
+    name: "Packet Analysis",
+    category: "Forensics",
+    difficulty: "Easy",
+    points: 100,
+    description: "Analyze the network traffic and find the hidden communication.",
+    solved: true
   }
 ];
 
+// Team information
 export const teamInfo = {
-  name: "HackElite",
-  rank: 15,
-  score: 1750,
-  solvedChallenges: 7,
-  members: [
-    { id: 1, username: "CaptainCyber", role: "Team Leader", avatar: "👨‍💻", score: 750 },
-    { id: 2, username: "BinaryNinja", role: "Binary Expert", avatar: "👩‍💻", score: 500 },
-    { id: 3, username: "WebWizard", role: "Web Specialist", avatar: "👨‍💻", score: 300 },
-    { id: 4, username: "CryptoQueen", role: "Cryptography", avatar: "👩‍💻", score: 200 }
-  ],
+  name: "ByteBusters",
+  rank: 1,
+  score: 4250,
   stats: {
-    web: { solved: 2, total: 8 },
-    crypto: { solved: 1, total: 6 },
-    forensics: { solved: 2, total: 7 },
-    binary: { solved: 1, total: 5 },
-    misc: { solved: 0, total: 4 },
-    reversing: { solved: 1, total: 6 }
-  }
+    web: {
+      solved: 5,
+      total: 8
+    },
+    cryptography: {
+      solved: 4,
+      total: 6
+    },
+    reverseEngineering: {
+      solved: 3,
+      total: 5
+    },
+    forensics: {
+      solved: 3,
+      total: 4
+    },
+    pwn: {
+      solved: 2,
+      total: 5
+    }
+  },
+  members: [
+    {
+      id: 1,
+      username: "CaptainCyber",
+      role: "Team Leader",
+      avatar: "👨‍💻",
+      score: 1250
+    },
+    {
+      id: 2,
+      username: "CryptoQueen",
+      role: "Cryptography Specialist",
+      avatar: "👩‍💻",
+      score: 1050
+    },
+    {
+      id: 3,
+      username: "BinaryNinja",
+      role: "Reverse Engineer",
+      avatar: "🥷",
+      score: 950
+    },
+    {
+      id: 4,
+      username: "WebWizard",
+      role: "Web Security Expert",
+      avatar: "🧙‍♂️",
+      score: 1000
+    }
+  ]
 };
 
+// User profile information
 export const userProfile = {
   username: "CaptainCyber",
   avatar: "👨‍💻",
   role: "Team Leader",
-  team: "HackElite",
-  score: 750,
-  rank: 15,
+  team: "ByteBusters",
+  rank: 1,
+  score: 1250,
   joinDate: "2023-01-15",
-  solvedChallenges: [
-    { id: 2, name: "Hidden Message", category: "Crypto", points: 200 },
-    { id: 5, name: "Caesar's Secret", category: "Crypto", points: 100 },
-    { id: 8, name: "XSS Challenge", category: "Web", points: 200 },
-    { id: 12, name: "Cookie Theft", category: "Web", points: 150 },
-    { id: 15, name: "Memory Forensics", category: "Forensics", points: 100 }
-  ],
   stats: {
-    totalSolved: 5,
-    totalPoints: 750,
+    totalSolved: 12,
     categories: {
-      web: { solved: 2, total: 8 },
-      crypto: { solved: 2, total: 6 },
-      forensics: { solved: 1, total: 7 },
-      binary: { solved: 0, total: 5 },
-      misc: { solved: 0, total: 4 },
-      reversing: { solved: 0, total: 6 }
+      web: {
+        solved: 4,
+        total: 8
+      },
+      cryptography: {
+        solved: 3,
+        total: 6
+      },
+      reverseEngineering: {
+        solved: 2,
+        total: 5
+      },
+      forensics: {
+        solved: 2,
+        total: 4
+      },
+      pwn: {
+        solved: 1,
+        total: 5
+      }
     }
-  }
+  },
+  solvedChallenges: [
+    {
+      id: 1,
+      name: "SQL Injection 101",
+      category: "Web",
+      points: 100
+    },
+    {
+      id: 2,
+      name: "XSS Challenge",
+      category: "Web",
+      points: 200
+    },
+    {
+      id: 3,
+      name: "Hidden Message",
+      category: "Cryptography",
+      points: 200
+    },
+    {
+      id: 4,
+      name: "Caesar's Secret",
+      category: "Cryptography",
+      points: 100
+    },
+    {
+      id: 8,
+      name: "Packet Analysis",
+      category: "Forensics",
+      points: 100
+    }
+  ]
 };

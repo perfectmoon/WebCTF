@@ -3,76 +3,118 @@ import Terminal from '../components/Terminal';
 import { eventInfo } from '../data/mockData';
 
 const Home = () => {
+  // Format event info for terminal display
+  const formatEventInfoForTerminal = () => {
+    return [
+      "$ cat /etc/ctf/event_info.txt",
+      "Loading event data...",
+      "----------------------------",
+      `EVENT: ${eventInfo.name}`,
+      `STATUS: ${eventInfo.status}`,
+      `START: ${eventInfo.startDate} ${eventInfo.startTime}`,
+      `END: ${eventInfo.endDate} ${eventInfo.endTime}`,
+      `LOCATION: ${eventInfo.location}`,
+      `PARTICIPANTS: ${eventInfo.participants}`,
+      "----------------------------",
+      "$ _"
+    ];
+  };
+
   return (
     <div className="container">
-      <section className="text-center mb-8">
-        <h1 className="terminal-text text-4xl mb-2">Welcome to TAC/CTF</h1>
-        <div className="typing-effect terminal-text mb-4" style={{ maxWidth: "600px" }}>
-          Test your hacking skills in the ultimate cybersecurity competition
-        </div>
-        <div className="flex justify-center gap-4 mt-6">
-          <Link to="/challenges" className="btn">
-            View Challenges
-          </Link>
-          <Link to="/leaderboard" className="btn" style={{ backgroundColor: 'var(--accent-blue)' }}>
-            Leaderboard
-          </Link>
-        </div>
-      </section>
-      
-      <section className="mb-8">
-        <div className="card">
-          <h2 className="terminal-text text-xl mb-4">Event Status</h2>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <div className="bg-secondary-bg p-4 rounded-md text-center">
-              <div className="terminal-text">{eventInfo.status}</div>
-              <div className="text-sm text-muted">Status</div>
-            </div>
-            <div className="bg-secondary-bg p-4 rounded-md text-center">
-              <div className="terminal-text">{eventInfo.timeRemaining}</div>
-              <div className="text-sm text-muted">Time Remaining</div>
-            </div>
-            <div className="bg-secondary-bg p-4 rounded-md text-center">
-              <div className="terminal-text">{eventInfo.registeredTeams}</div>
-              <div className="text-sm text-muted">Teams</div>
-            </div>
-            <div className="bg-secondary-bg p-4 rounded-md text-center">
-              <div className="terminal-text">{eventInfo.totalChallenges}</div>
-              <div className="text-sm text-muted">Challenges</div>
+      <div className="py-6">
+        <h1 className="text-center terminal-text text-3xl mb-6">{eventInfo.name}</h1>
+        
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+          {/* Event Status Card */}
+          <div className="card col-span-1">
+            <h2 className="terminal-text text-xl mb-4">Event Status</h2>
+            <div className="flex flex-col gap-4">
+              <div className="flex items-center justify-between">
+                <span className="text-muted">Status:</span>
+                <span 
+                  className={`px-3 py-1 rounded-full text-sm ${
+                    eventInfo.status === 'Active' 
+                      ? 'bg-terminal-green text-terminal-black' 
+                      : 'bg-accent-red text-terminal-white'
+                  }`}
+                >
+                  {eventInfo.status}
+                </span>
+              </div>
+              <div className="flex items-center justify-between">
+                <span className="text-muted">Start:</span>
+                <span>{eventInfo.startDate} {eventInfo.startTime}</span>
+              </div>
+              <div className="flex items-center justify-between">
+                <span className="text-muted">End:</span>
+                <span>{eventInfo.endDate} {eventInfo.endTime}</span>
+              </div>
+              <div className="flex items-center justify-between">
+                <span className="text-muted">Location:</span>
+                <span>{eventInfo.location}</span>
+              </div>
+              <div className="flex items-center justify-between">
+                <span className="text-muted">Participants:</span>
+                <span>{eventInfo.participants}</span>
+              </div>
             </div>
           </div>
+          
+          {/* Terminal View Card */}
+          <div className="card col-span-2">
+            <Terminal
+              title="event_info.sh"
+              lines={formatEventInfoForTerminal()}
+            />
+          </div>
         </div>
-      </section>
-      
-      <section className="mb-8">
-        <h2 className="terminal-text text-xl mb-4">Latest Announcements</h2>
-        <Terminal 
-          title="announcements.log"
-          lines={[
-            "$ cat /announcements/latest.log",
-            "Loading latest announcements...",
-            "----------------------------",
-            `[${new Date().toLocaleDateString()}] Welcome to the CTF Platform!`,
-            "This is where you'll receive important updates about the competition.",
-            "----------------------------",
-            "$ _"
-          ]}
-          typing={true}
-        />
-      </section>
-      
-      <section className="mb-8">
-        <h2 className="terminal-text text-xl mb-4">Quick Start Guide</h2>
-        <div className="card">
-          <ol className="list-decimal pl-6 terminal-text">
-            <li className="mb-2">Join a team or create your own</li>
-            <li className="mb-2">Browse available challenges</li>
-            <li className="mb-2">Solve challenges to earn points</li>
-            <li className="mb-2">Check the leaderboard for your ranking</li>
-            <li className="mb-2">Watch for announcements for hints and updates</li>
-          </ol>
+        
+        {/* Quick Access Cards */}
+        <h2 className="terminal-text text-xl mb-4">Quick Access</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+          <Link to="/challenges" className="card hover:bg-secondary-bg transition-colors">
+            <div className="text-center p-4">
+              <div className="text-4xl mb-3">🎯</div>
+              <h3 className="text-lg mb-2 terminal-text">Challenges</h3>
+              <p className="text-sm text-muted">Solve hacking challenges and earn points</p>
+            </div>
+          </Link>
+          
+          <Link to="/leaderboard" className="card hover:bg-secondary-bg transition-colors">
+            <div className="text-center p-4">
+              <div className="text-4xl mb-3">🏆</div>
+              <h3 className="text-lg mb-2 terminal-text">Leaderboard</h3>
+              <p className="text-sm text-muted">See top teams and rankings</p>
+            </div>
+          </Link>
+          
+          <Link to="/team" className="card hover:bg-secondary-bg transition-colors">
+            <div className="text-center p-4">
+              <div className="text-4xl mb-3">👥</div>
+              <h3 className="text-lg mb-2 terminal-text">Team</h3>
+              <p className="text-sm text-muted">Manage your team and view progress</p>
+            </div>
+          </Link>
+          
+          <Link to="/announcements" className="card hover:bg-secondary-bg transition-colors">
+            <div className="text-center p-4">
+              <div className="text-4xl mb-3">📢</div>
+              <h3 className="text-lg mb-2 terminal-text">Announcements</h3>
+              <p className="text-sm text-muted">View important event updates</p>
+            </div>
+          </Link>
         </div>
-      </section>
+        
+        {/* Event Description */}
+        <div className="card mb-8">
+          <h2 className="terminal-text text-xl mb-4">About This Event</h2>
+          <p className="mb-4">{eventInfo.description}</p>
+          <p className="text-sm text-muted">
+            Remember to follow the rules and code of conduct. Happy hacking!
+          </p>
+        </div>
+      </div>
     </div>
   );
 };

@@ -1,53 +1,42 @@
 import { useEffect, useRef } from 'react';
-import useMobile from '../hooks/useMobile';
 
 const MatrixBackground = () => {
   const canvasRef = useRef(null);
-  const isMobile = useMobile();
-  
+
   useEffect(() => {
-    // Skip the matrix rain on mobile devices to save performance
-    if (isMobile) return;
-    
     const canvas = canvasRef.current;
-    if (!canvas) return;
-    
     const ctx = canvas.getContext('2d');
-    if (!ctx) return;
     
-    // Set canvas dimensions
-    const updateCanvasDimensions = () => {
+    // Set canvas dimensions to match window size
+    const resizeCanvas = () => {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
     };
     
-    updateCanvasDimensions();
-    window.addEventListener('resize', updateCanvasDimensions);
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
     
-    // Matrix rain setup
-    const fontSize = 14;
-    const columns = Math.floor(canvas.width / fontSize);
-    const drops = [];
+    // Matrix character set
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789$+-*/=%"\'#&_(),.;:?!\\|{}<>[]^~';
     
-    // Initialize drops at random positions
-    for (let i = 0; i < columns; i++) {
-      drops[i] = Math.floor(Math.random() * canvas.height);
-    }
+    // Columns for raining characters
+    const fontSize = 16;
+    const columns = canvas.width / fontSize;
     
-    // Characters to be used (binary + some special chars)
-    const chars = '01TACMCTFHACKER$#@!*&%^';
+    // Array to track the y position of each column
+    const drops = Array(Math.floor(columns)).fill(1);
     
-    // Matrix rain animation
+    // Drawing function
     const draw = () => {
-      // Add semi-transparent black rectangle to create fade effect
+      // Background with transparency
       ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       
-      // Set text color and font
-      ctx.fillStyle = '#00FF41';
-      ctx.font = `${fontSize}px "Share Tech Mono", monospace`;
+      // Set text properties
+      ctx.fillStyle = '#0F0'; // Matrix green
+      ctx.font = `${fontSize}px monospace`;
       
-      // Draw characters
+      // Loop over each drop
       for (let i = 0; i < drops.length; i++) {
         // Get random character
         const text = chars[Math.floor(Math.random() * chars.length)];
@@ -55,30 +44,30 @@ const MatrixBackground = () => {
         // Draw character
         ctx.fillText(text, i * fontSize, drops[i] * fontSize);
         
-        // Move drop down or reset if it's at the bottom
+        // Reset drop when it reaches bottom or randomly
         if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
           drops[i] = 0;
         }
         
+        // Move drop down
         drops[i]++;
       }
     };
     
-    // Run the animation
+    // Animation loop
     const animationInterval = setInterval(draw, 35);
     
     // Cleanup
     return () => {
       clearInterval(animationInterval);
-      window.removeEventListener('resize', updateCanvasDimensions);
+      window.removeEventListener('resize', resizeCanvas);
     };
-  }, [isMobile]);
-  
+  }, []);
+
   return (
     <canvas 
       ref={canvasRef} 
-      className="matrix-bg"
-      aria-hidden="true"
+      className="matrix-background"
     />
   );
 };

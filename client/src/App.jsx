@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { Routes, Route } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import BottomNavigation from './components/BottomNavigation';
 import MatrixBackground from './components/MatrixBackground';
@@ -33,7 +33,7 @@ const App = () => {
   }
 
   return (
-    <Router>
+    <>
       <MatrixBackground />
       
       <div className="page-container">
@@ -48,7 +48,7 @@ const App = () => {
       </div>
       
       <BottomNavigation />
-    </Router>
+    </>
   );
 };
 
