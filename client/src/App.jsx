@@ -16,7 +16,7 @@ const App = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Simulate loading time
+    // loading
     const timer = setTimeout(() => {
       setLoading(false);
     }, 1000);
@@ -37,6 +37,8 @@ const App = () => {
     <>
       <MatrixBackground />
       <Navbar />
+
+
       
       <div className="page-container with-navbar">
         <Routes>
